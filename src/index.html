@@ -246,127 +246,116 @@ TODO configure more restrictive Content-Security-Policy
     <script>
       var productivityTips = [
         [
-          'Be kind',
-          'The simple act of paying positive attention to people has a great deal to do with productivity. ― Tom Peters',
+          'Kripke Frames',
+          'A Kripke frame is a pair (W, R) where W is a non-empty set of possible worlds and R ⊆ W×W is an accessibility relation between them.',
         ],
         [
-          'Achieve something new',
-          'Productivity is being able to do things that you were never able to do before. ― Franz Kafka',
+          'K Axiom — Distribution',
+          '□(p → q) → (□p → □q): If it is necessarily true that p implies q, and p is necessarily true, then q is necessarily true.',
         ],
         [
-          'Focus on output not activity',
-          'Stressing output is the key to improving productivity, while looking to increase activity can result in just the opposite. ― Paul Gauguin',
+          'T Axiom — Reflexivity',
+          '□p → p: Whatever is necessarily true is actually true. The accessibility relation is reflexive: every world can see itself.',
         ],
         [
-          'There is only one solution to complex problems',
-          'Try and correct, try and correct, try and correct, try and correct, try and correct...',
+          '4 Axiom — Positive Introspection',
+          '□p → □□p: If something is necessarily true, then it is necessarily necessarily true. The accessibility relation is transitive.',
         ],
         [
-          'Two step super productivity',
-          '1. Physically get in your work position. 2. Do one small thing.',
-        ],
-        ['Prioritize', 'Do first things first.'],
-        [
-          'Procrastination',
-          'Procrastination is an emotion regulation problem, not a time management problem.',
+          '5 Axiom — Negative Introspection',
+          '¬□p → □¬□p (equivalently ◇p → □◇p): If something is possibly true, then it is necessarily possibly true. The accessibility relation is Euclidean.',
         ],
         [
-          "When in doubt, use the magic programmer's estimation factor",
-          'Programmers estimate task duration as π times the original estimate.',
-        ],
-        ['Be realistic', 'Almost everything will take longer than you think.'],
-        [
-          'Good is good enough',
-          "Don't aim for perfection. Focus on the important things.",
+          'B Axiom — Symmetry (Brouwer)',
+          'p → □◇p: If something is true, then it is necessarily possible. The accessibility relation is symmetric.',
         ],
         [
-          'Distractions',
-          "If something is distracting you, get rid of it. If you can't get it out of your head and you can deal with it later, write it down.",
-        ],
-        ['Fun things first', 'The dopamine can get you through the rest!'],
-        [
-          'Celebrate',
-          "After completing a task, don't rush to the next. Give yourself some time to feel good about yourself!",
+          'D Axiom — Seriality',
+          '□p → ◇p: Whatever is necessarily true is possibly true. The accessibility relation is serial: every world has at least one successor.',
         ],
         [
-          'Establish routines',
-          'Decisions take time. So establishing routines can be very helpful.',
+          'Necessity Semantics',
+          '□p is true at world w iff p is true at every world accessible from w. "Necessarily p" means p holds in all reachable worlds.',
         ],
         [
-          'Take breaks',
-          'They help to clear your mind and make you more productive in the long run. Go! Take a walk!',
-        ],
-        ['Mess creates stress', 'Remove junk from your work area!'],
-        ['Focus on a single task', 'Multi-tasking is the worst.'],
-        [
-          'Set your goals',
-          'Having a goal to aim for (or even several smaller ones) increases motivation and focus. Remind yourself why you are doing something!',
+          'Possibility Semantics',
+          '◇p is true at world w iff p is true in at least one world accessible from w. "Possibly p" means p holds in some reachable world.',
         ],
         [
-          'Try to get it right the first time',
-          'This can help you avoid dragging a task on forever.',
+          'Duality of □ and ◇',
+          '□p ≡ ¬◇¬p and ◇p ≡ ¬□¬p: Necessity and possibility are duals, just like ∀ and ∃ in first-order logic.',
         ],
         [
-          'We are what we repeatedly do',
-          'Excellence, then, is not an act, but a habit. ― Aristotle',
+          'System K',
+          'The minimal normal modal logic, containing only the K axiom and the rule of necessitation: if ⊢ p then ⊢ □p.',
         ],
         [
-          "You don't learn to walk by following rules",
-          'You learn by doing, and by falling over. ― Richard Branson',
-        ],
-        ['Define each task', 'A problem well-put is half-solved ― John Dewey'],
-        [
-          "Either like what you do or know why you're doing it",
-          'If not, consider doing something else.',
-        ],
-        ['Focus on what matters', 'Wisdom is learning what to overlook ― William James'],
-        [
-          'Action overcomes fear',
-          'Better to do it than live with the fear of it. ― Logen Ninefingers',
+          'System T',
+          'K + T axiom. The accessibility relation is reflexive. Every necessary truth is an actual truth.',
         ],
         [
-          "It is not that I'm so smart",
-          'But I stay with the questions much longer. ― Albert Einstein',
+          'System S4',
+          'K + T + 4: The accessibility relation is a preorder (reflexive and transitive). Knowledge without negative introspection.',
         ],
         [
-          'You can do it',
-          'No problem can withstand the assault of sustained thinking. ― Voltaire',
+          'System S5',
+          'K + T + 5: The accessibility relation is an equivalence relation (reflexive, symmetric, transitive). The logic of absolute necessity.',
         ],
         [
-          'I have not failed',
-          "I've just found 10,000 ways that won't work. ― Thomas A. Edison",
+          'Truth in a Model',
+          'A formula φ is true at world w in model M (written M, w ⊨ φ). Truth is always relative to a world and a model.',
         ],
         [
-          'Review and reflect',
-          "At the end of the day or week, review your progress and reflect on what worked and what didn't. Adjust your strategies accordingly.",
+          'Validity in a Frame',
+          'A formula φ is valid in frame F (written F ⊨ φ) if it is true at every world in every model based on F.',
         ],
         [
-          'Set realistic expectations',
-          "Don't overburden yourself with an unrealistic workload. Be honest about what you can accomplish in a given time frame.",
+          'Soundness',
+          'A modal logic L is sound with respect to a class of frames C if every theorem of L is valid in every frame in C.',
         ],
         [
-          'Prioritize tasks',
-          "Use techniques like the Eisenhower Matrix (urgent vs. important) to prioritize your tasks. Focus on what's most important and time-sensitive.",
+          'Completeness',
+          'A modal logic L is complete with respect to a class of frames C if every formula valid in all frames in C is a theorem of L.',
         ],
         [
-          'Always be kind to yourself',
-          'Productivity is impossible without good self care (at the very least, in the long run).',
+          'Canonical Model',
+          'The canonical model for a logic L has maximally consistent sets of L-formulae as worlds, with accessibility defined by what is possible at each world.',
         ],
         [
-          'The path to progress is all about self evaluation',
-          'From time to time reflect if your goals and methods serve you well.',
+          'Bisimulation',
+          'Two Kripke models are bisimilar if they satisfy the same modal formulae. Bisimulation is the natural notion of equivalence for Kripke structures.',
         ],
         [
-          'Embrace progress over achievement',
-          "It's not about massive strides every day, but the accumulation of small, incremental progress that leads to significant achievements over time.",
+          'Epistemic Logic',
+          'In epistemic logic, □ is read as "agent a knows that". The T axiom (□p → p) captures that knowledge implies truth.',
         ],
         [
-          'Decide',
-          "You don't need more time in your day. You need to decide. ― Seth Godin",
+          'Temporal Logic',
+          'In temporal logic, □ means "always" and ◇ means "eventually". Kripke frames represent the flow of time as an accessibility relation.',
         ],
         [
-          'Decide to decide what not to do',
-          'There is only is so much time in your day (and your life). Decide what you really want to do.',
+          'Intuitionistic Logic',
+          'Intuitionistic logic can be given a Kripke semantics where worlds represent states of knowledge and the relation represents information growth.',
+        ],
+        [
+          'McKinsey Axiom',
+          '□◇p → ◇□p: If it is necessarily possible that p, then it is possibly necessarily true that p. Valid in S5 but not in S4.',
+        ],
+        [
+          "Löb's Axiom",
+          '□(□p → p) → □p: If it is necessarily true that necessity of p implies p, then p is necessary. Characterizes provability logic (GL).',
+        ],
+        [
+          'Necessitation Rule',
+          'If ⊢ p (p is a theorem), then ⊢ □p. A tautology is necessarily true in any world of any model.',
+        ],
+        [
+          'The Barcan Formula',
+          '∀x □Fx → □∀x Fx: In quantified modal logic, if everything is necessarily F, then it is necessary that everything is F.',
+        ],
+        [
+          'Possible Worlds Semantics',
+          'Introduced by Saul Kripke in 1959, possible worlds provide a rigorous mathematical foundation for the intuitive idea of modal truth.',
         ],
       ];
       var randomIndex = Math.floor(Math.random() * productivityTips.length);
