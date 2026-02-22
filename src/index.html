@@ -246,116 +246,416 @@ TODO configure more restrictive Content-Security-Policy
     <script>
       var productivityTips = [
         [
-          'Kripke Frames',
-          'A Kripke frame is a pair (W, R) where W is a non-empty set of possible worlds and R ⊆ W×W is an accessibility relation between them.',
+          'Category',
+          'A category C consists of a collection of objects ob(C), a collection of morphisms hom(C), identity morphisms id_A: A → A for every object A, and a composition law ∘ satisfying unitality and associativity.',
         ],
         [
-          'K Axiom — Distribution',
-          '□(p → q) → (□p → □q): If it is necessarily true that p implies q, and p is necessarily true, then q is necessarily true.',
+          'Morphism (Arrow)',
+          'A morphism f: A → B is an arrow from domain A to codomain B. Morphisms are the primary focus of category theory — objects are just placeholders for the morphisms between them.',
         ],
         [
-          'T Axiom — Reflexivity',
-          '□p → p: Whatever is necessarily true is actually true. The accessibility relation is reflexive: every world can see itself.',
+          'Composition',
+          'Given f: A → B and g: B → C, their composite g ∘ f: A → C must exist. Composition is associative: h ∘ (g ∘ f) = (h ∘ g) ∘ f.',
         ],
         [
-          '4 Axiom — Positive Introspection',
-          '□p → □□p: If something is necessarily true, then it is necessarily necessarily true. The accessibility relation is transitive.',
+          'Identity Morphism',
+          'Every object A has an identity morphism id_A: A → A such that f ∘ id_A = f and id_B ∘ f = f for all f: A → B.',
         ],
         [
-          '5 Axiom — Negative Introspection',
-          '¬□p → □¬□p (equivalently ◇p → □◇p): If something is possibly true, then it is necessarily possibly true. The accessibility relation is Euclidean.',
+          'Isomorphism',
+          'A morphism f: A → B is an isomorphism if there exists g: B → A with g ∘ f = id_A and f ∘ g = id_B. Objects linked by an isomorphism are indistinguishable from the perspective of the category.',
         ],
         [
-          'B Axiom — Symmetry (Brouwer)',
-          'p → □◇p: If something is true, then it is necessarily possible. The accessibility relation is symmetric.',
+          'Monomorphism',
+          'A morphism f: A → B is a monomorphism (monic) if f ∘ g = f ∘ h implies g = h. It is the categorical generalization of an injective function.',
         ],
         [
-          'D Axiom — Seriality',
-          '□p → ◇p: Whatever is necessarily true is possibly true. The accessibility relation is serial: every world has at least one successor.',
+          'Epimorphism',
+          'A morphism f: A → B is an epimorphism (epic) if g ∘ f = h ∘ f implies g = h. It is the categorical generalization of a surjective function.',
         ],
         [
-          'Necessity Semantics',
-          '□p is true at world w iff p is true at every world accessible from w. "Necessarily p" means p holds in all reachable worlds.',
+          'Endomorphism',
+          'A morphism f: A → A whose domain and codomain are the same object. The set of all endomorphisms of A, End(A), forms a monoid under composition.',
         ],
         [
-          'Possibility Semantics',
-          '◇p is true at world w iff p is true in at least one world accessible from w. "Possibly p" means p holds in some reachable world.',
+          'Automorphism',
+          'An endomorphism that is also an isomorphism. The automorphisms of an object A form a group Aut(A) under composition.',
         ],
         [
-          'Duality of □ and ◇',
-          '□p ≡ ¬◇¬p and ◇p ≡ ¬□¬p: Necessity and possibility are duals, just like ∀ and ∃ in first-order logic.',
+          'Functor',
+          'A functor F: C → D maps objects to objects and morphisms to morphisms, preserving identity (F(id_A) = id_{F(A)}) and composition (F(g ∘ f) = F(g) ∘ F(f)).',
         ],
         [
-          'System K',
-          'The minimal normal modal logic, containing only the K axiom and the rule of necessitation: if ⊢ p then ⊢ □p.',
+          'Covariant vs. Contravariant Functor',
+          'A covariant functor preserves the direction of morphisms. A contravariant functor F: C → D reverses them: f: A → B in C maps to F(f): F(B) → F(A) in D.',
         ],
         [
-          'System T',
-          'K + T axiom. The accessibility relation is reflexive. Every necessary truth is an actual truth.',
+          'Faithful Functor',
+          'A functor F: C → D is faithful if the maps hom_C(A,B) → hom_D(F(A),F(B)) are injective for all A, B. It does not identify distinct morphisms.',
         ],
         [
-          'System S4',
-          'K + T + 4: The accessibility relation is a preorder (reflexive and transitive). Knowledge without negative introspection.',
+          'Full Functor',
+          'A functor F: C → D is full if the maps hom_C(A,B) → hom_D(F(A),F(B)) are surjective for all A, B. Every morphism between images comes from C.',
         ],
         [
-          'System S5',
-          'K + T + 5: The accessibility relation is an equivalence relation (reflexive, symmetric, transitive). The logic of absolute necessity.',
+          'Fully Faithful Functor',
+          'A functor that is both full and faithful: it gives a bijection on hom-sets. Fully faithful functors reflect isomorphisms: if F(f) is an iso, so is f.',
         ],
         [
-          'Truth in a Model',
-          'A formula φ is true at world w in model M (written M, w ⊨ φ). Truth is always relative to a world and a model.',
+          'Natural Transformation',
+          'A natural transformation η: F ⇒ G between functors F, G: C → D assigns to each object A a morphism η_A: F(A) → G(A) such that for every f: A → B, G(f) ∘ η_A = η_B ∘ F(f).',
         ],
         [
-          'Validity in a Frame',
-          'A formula φ is valid in frame F (written F ⊨ φ) if it is true at every world in every model based on F.',
+          'Natural Isomorphism',
+          'A natural transformation η: F ⇒ G where every component η_A is an isomorphism. Functors connected by a natural isomorphism are considered essentially the same.',
         ],
         [
-          'Soundness',
-          'A modal logic L is sound with respect to a class of frames C if every theorem of L is valid in every frame in C.',
+          'Functor Category',
+          'Given categories C and D, the functor category [C, D] (or D^C) has functors F: C → D as objects and natural transformations as morphisms.',
         ],
         [
-          'Completeness',
-          'A modal logic L is complete with respect to a class of frames C if every formula valid in all frames in C is a theorem of L.',
+          'Opposite Category',
+          'The opposite (dual) category C^{op} has the same objects as C but all morphisms reversed: a morphism f: A → B in C becomes f^{op}: B → A in C^{op}.',
         ],
         [
-          'Canonical Model',
-          'The canonical model for a logic L has maximally consistent sets of L-formulae as worlds, with accessibility defined by what is possible at each world.',
+          'Duality Principle',
+          'Every concept and theorem in category theory has a dual obtained by reversing all morphisms (passing to C^{op}). For example, limits and colimits are dual, as are monos and epis.',
         ],
         [
-          'Bisimulation',
-          'Two Kripke models are bisimilar if they satisfy the same modal formulae. Bisimulation is the natural notion of equivalence for Kripke structures.',
+          'Universal Property',
+          'An object satisfies a universal property if it is characterized — up to unique isomorphism — by the existence and uniqueness of a certain morphism. Universal properties replace ad-hoc constructions.',
         ],
         [
-          'Epistemic Logic',
-          'In epistemic logic, □ is read as "agent a knows that". The T axiom (□p → p) captures that knowledge implies truth.',
+          'Initial Object',
+          'An object 0 in a category C is initial if for every object A there exists exactly one morphism 0 → A. Examples: the empty set in Set, the zero ring in Ring.',
         ],
         [
-          'Temporal Logic',
-          'In temporal logic, □ means "always" and ◇ means "eventually". Kripke frames represent the flow of time as an accessibility relation.',
+          'Terminal Object',
+          'An object 1 in C is terminal if for every object A there exists exactly one morphism A → 1. Terminal objects are dual to initial objects. Examples: any singleton set, the trivial group.',
         ],
         [
-          'Intuitionistic Logic',
-          'Intuitionistic logic can be given a Kripke semantics where worlds represent states of knowledge and the relation represents information growth.',
+          'Zero Object',
+          'An object that is both initial and terminal. It exists in many categories, e.g., the trivial group in Grp or the zero module in R-Mod.',
         ],
         [
-          'McKinsey Axiom',
-          '□◇p → ◇□p: If it is necessarily possible that p, then it is possibly necessarily true that p. Valid in S5 but not in S4.',
+          'Product',
+          'The product A × B of objects A, B is an object with projections π_A: A×B → A and π_B: A×B → B, universal: for any object X with f: X→A, g: X→B there is a unique h: X→A×B with π_A∘h=f and π_B∘h=g.',
         ],
         [
-          "Löb's Axiom",
-          '□(□p → p) → □p: If it is necessarily true that necessity of p implies p, then p is necessary. Characterizes provability logic (GL).',
+          'Coproduct',
+          'The coproduct (sum) A ⊔ B is dual to the product: it comes with injections i_A: A → A⊔B and i_B: B → A⊔B, and is universal for maps out. Examples: disjoint union in Set, direct sum in Vect.',
         ],
         [
-          'Necessitation Rule',
-          'If ⊢ p (p is a theorem), then ⊢ □p. A tautology is necessarily true in any world of any model.',
+          'Equalizer',
+          'Given f, g: A → B, their equalizer is an object E with a morphism e: E → A such that f∘e = g∘e, universal among all such morphisms. It captures "the subobject on which f and g agree."',
         ],
         [
-          'The Barcan Formula',
-          '∀x □Fx → □∀x Fx: In quantified modal logic, if everything is necessarily F, then it is necessary that everything is F.',
+          'Coequalizer',
+          'Dual to the equalizer: given f, g: A → B, the coequalizer is an object Q with q: B → Q such that q∘f = q∘g, universal among such morphisms. It captures "the quotient that identifies the images of f and g."',
         ],
         [
-          'Possible Worlds Semantics',
-          'Introduced by Saul Kripke in 1959, possible worlds provide a rigorous mathematical foundation for the intuitive idea of modal truth.',
+          'Pullback',
+          'Given f: A → C and g: B → C, the pullback P comes with morphisms p_A: P→A, p_B: P→B with f∘p_A = g∘p_B, universal for such squares. It generalizes fiber product and preimage.',
+        ],
+        [
+          'Pushout',
+          'Dual to the pullback: given f: C→A and g: C→B, the pushout Q comes with maps A→Q, B→Q making the square commute, universal among all such. It generalizes amalgamated sums and quotients.',
+        ],
+        [
+          'Limit',
+          'A limit of a diagram F: J → C is a terminal cone over F: an object L with morphisms to each F(j), compatible with the diagram, through which every other cone factors uniquely.',
+        ],
+        [
+          'Colimit',
+          'Dual to the limit: a colimit of F: J → C is an initial cocone — an object L with morphisms from each F(j) through which every other cocone factors uniquely. Coproducts and pushouts are colimits; products and equalizers are limits.',
+        ],
+        [
+          'Cone',
+          'A cone over a diagram F: J → C with apex N is a natural transformation from the constant functor Δ_N to F: a collection of morphisms λ_j: N → F(j) commuting with all morphisms in J.',
+        ],
+        [
+          'Complete and Cocomplete Category',
+          'A category is complete if all small limits exist, and cocomplete if all small colimits exist. Examples: Set, Grp, Top, and any Grothendieck topos are both complete and cocomplete.',
+        ],
+        [
+          'Adjunction',
+          'Functors F: C → D and G: D → C form an adjunction F ⊣ G if there is a natural bijection hom_D(F(A), B) ≅ hom_C(A, G(B)). F is the left adjoint, G the right adjoint.',
+        ],
+        [
+          'Unit and Counit of an Adjunction',
+          'An adjunction F ⊣ G has a unit η: Id_C ⇒ G∘F and a counit ε: F∘G ⇒ Id_D satisfying the triangle identities: (εF)∘(Fη) = id_F and (Gε)∘(ηG) = id_G.',
+        ],
+        [
+          'Adjoint Functor Theorem',
+          "A functor G: D → C has a left adjoint iff it preserves all small limits and satisfies a solution-set condition (Freyd's version). Right adjoints always preserve limits; left adjoints always preserve colimits.",
+        ],
+        [
+          'Representable Functor',
+          'A functor F: C → Set is representable if F ≅ hom_C(A, −) for some object A, called the representing object. Representability is a key link between abstract categories and sets.',
+        ],
+        [
+          "Yoneda Lemma",
+          'For any functor F: C → Set and object A in C, there is a natural bijection Nat(hom_C(A,−), F) ≅ F(A). The Yoneda lemma is arguably the most important result in category theory.',
+        ],
+        [
+          'Yoneda Embedding',
+          'The Yoneda embedding y: C → [C^{op}, Set] sends A to hom_C(−, A). It is fully faithful, so C embeds as a full subcategory of its presheaf category, allowing objects to be studied via their morphisms.',
+        ],
+        [
+          'Presheaf',
+          'A presheaf on C is a functor F: C^{op} → Set. Presheaves generalize both sets and sheaves; the presheaf category [C^{op}, Set] is always a topos.',
+        ],
+        [
+          'Monad',
+          'A monad on a category C is a functor T: C → C together with natural transformations η: Id_C ⇒ T (unit) and μ: T² ⇒ T (multiplication) satisfying associativity and unit laws: μ∘Tμ = μ∘μT and μ∘Tη = μ∘ηT = id_T.',
+        ],
+        [
+          'Comonad',
+          'Dual to a monad: a comonad (T, ε, δ) on C has counit ε: T ⇒ Id_C and comultiplication δ: T ⇒ T², satisfying coassociativity and counit laws. Comonads model contexts and codata.',
+        ],
+        [
+          'Eilenberg–Moore Category',
+          'The Eilenberg–Moore category C^T of a monad (T, η, μ) has T-algebras (A, α: T(A)→A satisfying compatibility) as objects. It is the universal way to resolve the monad into an adjunction.',
+        ],
+        [
+          'Kleisli Category',
+          'The Kleisli category C_T of a monad T has the same objects as C but morphisms A → B are morphisms A → T(B) in C. Kleisli categories model effectful computation in functional programming.',
+        ],
+        [
+          'Monoid in a Monoidal Category',
+          'A monoid in a monoidal category (C, ⊗, I) is an object M with morphisms μ: M⊗M→M and η: I→M satisfying associativity and unit laws. A monad is precisely a monoid in the monoidal category of endofunctors.',
+        ],
+        [
+          'Monoidal Category',
+          'A monoidal category (C, ⊗, I, α, λ, ρ) equips C with a tensor product ⊗, a unit object I, and coherence isomorphisms (associator α, left unitor λ, right unitor ρ) satisfying the pentagon and triangle axioms.',
+        ],
+        [
+          'Symmetric Monoidal Category',
+          'A monoidal category with a natural isomorphism γ_{A,B}: A⊗B → B⊗A (swap) satisfying coherence axioms. Examples include Set with ×, Vect with ⊗, and spectra in homotopy theory.',
+        ],
+        [
+          'Braided Monoidal Category',
+          'A monoidal category with a braiding: a natural iso β_{A,B}: A⊗B → B⊗A satisfying the hexagon axioms. Unlike symmetric monoidal categories, the braiding need not be its own inverse.',
+        ],
+        [
+          'Closed Category',
+          'A monoidal category is (left/right) closed if the tensor product functor − ⊗ B has a right adjoint [B, −] (the internal hom). This internalizes the notion of function space.',
+        ],
+        [
+          'Cartesian Closed Category (CCC)',
+          'A category with finite products and exponential objects A^B (right adjoint to − × B). Every CCC models the simply-typed lambda calculus; examples include Set and any topos.',
+        ],
+        [
+          'Topos',
+          'An elementary topos is a category with finite limits, exponentials, and a subobject classifier Ω. Toposes simultaneously generalize set theory and topology, and provide models of intuitionistic logic.',
+        ],
+        [
+          'Subobject Classifier',
+          'An object Ω together with a morphism true: 1 → Ω such that every monomorphism m: A → B corresponds uniquely to a characteristic morphism χ_m: B → Ω with m = χ_m^{-1}(true). It plays the role of {true, false} in Set.',
+        ],
+        [
+          'Grothendieck Topos',
+          'A category equivalent to the category of sheaves on a site (C, J). Grothendieck toposes are the natural setting for algebraic geometry and are always complete, cocomplete, and locally presentable.',
+        ],
+        [
+          'Site and Grothendieck Topology',
+          'A Grothendieck topology on C assigns to each object U a collection J(U) of covering sieves, specifying which families of morphisms "cover" U. A site is a category equipped with such a topology.',
+        ],
+        [
+          'Sheaf',
+          'A presheaf F: C^{op} → Set is a sheaf for a Grothendieck topology J if the local sections that agree on overlaps glue uniquely to a global section. Sheaves form a topos.',
+        ],
+        [
+          'Comma Category',
+          'Given functors F: A → C and G: B → C, the comma category (F ↓ G) has as objects triples (a, b, f: F(a)→G(b)) and as morphisms pairs of morphisms in A and B making the triangle commute.',
+        ],
+        [
+          'Slice Category',
+          'The slice category C/X over an object X has morphisms f: A → X in C as objects, and a morphism from f: A→X to g: B→X is a morphism h: A→B with g∘h = f. It is a comma category (Id_C ↓ X).',
+        ],
+        [
+          'Coslice Category',
+          'Dual to the slice: the coslice (or under) category X/C has morphisms f: X → A as objects. A morphism from f: X→A to g: X→B is h: A→B with h∘f = g.',
+        ],
+        [
+          '2-Category',
+          'A 2-category has objects (0-cells), morphisms (1-cells), and morphisms between morphisms (2-cells) with two compositions (horizontal and vertical) satisfying interchange and identity laws.',
+        ],
+        [
+          'Bicategory',
+          'A "weak" 2-category where associativity and unit laws for 1-cell composition hold only up to coherent 2-cell isomorphisms (not strictly). Every bicategory is biequivalent to a strict 2-category.',
+        ],
+        [
+          'Enriched Category',
+          'A V-enriched category (for a monoidal category V) has hom-objects hom_C(A,B) in V instead of hom-sets, with composition and identity satisfying the usual axioms interpreted in V.',
+        ],
+        [
+          'Ab-enriched Category',
+          'A category enriched over abelian groups: hom-sets are abelian groups and composition is bilinear. Examples: any additive category, module categories, the derived category.',
+        ],
+        [
+          'Additive Category',
+          'An Ab-enriched category with a zero object and all finite biproducts (objects that are simultaneously products and coproducts). The direct sum in module theory is the prototypical biproduct.',
+        ],
+        [
+          'Abelian Category',
+          'An additive category where every morphism has a kernel and cokernel, and every monomorphism is a kernel and every epimorphism is a cokernel. The setting for homological algebra; examples: Ab, R-Mod.',
+        ],
+        [
+          'Exact Sequence',
+          'A sequence ⋯ → A → B → C → ⋯ in an abelian category is exact at B if the image of the incoming morphism equals the kernel of the outgoing morphism. Short exact sequences 0→A→B→C→0 encode extensions.',
+        ],
+        [
+          'Derived Category',
+          'The derived category D(A) of an abelian category A is obtained by formally inverting quasi-isomorphisms in the category of chain complexes. It is the natural setting for derived functors.',
+        ],
+        [
+          'Triangulated Category',
+          'An additive category with a shift functor [1] and a collection of distinguished triangles A→B→C→A[1] satisfying axioms (rotation, completion, octahedral). Derived categories are triangulated.',
+        ],
+        [
+          'Localization of a Category',
+          'Given a class W of morphisms, the localization C[W^{-1}] is a category with the same objects but W is formally inverted. The derived category is the localization of chain complexes at quasi-isomorphisms.',
+        ],
+        [
+          'Kan Extension',
+          'Given functors F: C → D and K: C → E, the left Kan extension Lan_K F: E → D and right Kan extension Ran_K F: E → D extend F along K. Kan extensions are universal: "All concepts are Kan extensions" — Saunders Mac Lane.',
+        ],
+        [
+          'Reflective Subcategory',
+          'A full subcategory D of C is reflective if the inclusion functor i: D → C has a left adjoint (the reflector). Examples: sheaves inside presheaves, abelian groups inside groups.',
+        ],
+        [
+          'Coreflective Subcategory',
+          'A full subcategory D of C is coreflective if the inclusion i: D → C has a right adjoint. Dual to reflective subcategories. Examples: compactly generated spaces inside all topological spaces.',
+        ],
+        [
+          'Dense Functor',
+          'A functor K: C → D is dense if every object of D is a colimit of objects in the image of K. The Yoneda embedding exhibits C^{op} as dense in [C, Set].',
+        ],
+        [
+          'Essentially Surjective Functor',
+          'A functor F: C → D is essentially surjective if every object of D is isomorphic to F(A) for some A. With fullness and faithfulness, essential surjectivity gives an equivalence of categories.',
+        ],
+        [
+          'Equivalence of Categories',
+          'Categories C and D are equivalent (C ≃ D) if there are functors F: C→D and G: D→C with natural isomorphisms GF ≅ Id_C and FG ≅ Id_D. Equivalence is the right notion of "sameness" for categories.',
+        ],
+        [
+          'Skeleton of a Category',
+          'A skeleton of C is a full subcategory containing exactly one representative from each isomorphism class of objects. Every category is equivalent to its skeleton; a skeletal category has no non-trivial isomorphisms between distinct objects.',
+        ],
+        [
+          'Groupoid',
+          'A category in which every morphism is an isomorphism. Groupoids simultaneously generalize groups (one-object groupoids) and equivalence relations. They are central to homotopy theory and higher category theory.',
+        ],
+        [
+          'Discrete Category',
+          'A category whose only morphisms are identities. A discrete category on a set S is just the set S viewed as a category; functors from it are diagrams indexed by S.',
+        ],
+        [
+          'Indiscrete (Codiscrete) Category',
+          'A category on a set S with exactly one morphism between any two objects. Opposite in flavor to a discrete category; the identity functor from any connected category factors through it.',
+        ],
+        [
+          'Preorder as a Category',
+          'Any preorder (P, ≤) is a category: objects are elements of P, and there is exactly one morphism a → b iff a ≤ b. Functors between preorders are monotone maps; adjunctions are Galois connections.',
+        ],
+        [
+          'Monoid as a Category',
+          'Any monoid (M, ·, e) is a one-object category: the single object is ∗, morphisms are elements of M, composition is multiplication, and the identity morphism is e. A group is a one-object groupoid.',
+        ],
+        [
+          'Small and Large Categories',
+          'A category is small if its objects and morphisms each form a set; otherwise it is large. Set, Grp, and Top are large. Small categories are the index categories used to define diagrams and limits.',
+        ],
+        [
+          'Locally Small Category',
+          'A category is locally small if hom_C(A, B) is a set for every pair of objects A, B. Most categories in practice (Set, Grp, Ring, Top) are locally small even if not small.',
+        ],
+        [
+          'Forgetful Functor',
+          'A functor that "forgets" structure: e.g., U: Grp → Set sends a group to its underlying set. Forgetful functors typically have left adjoints (free functors) by the adjoint functor theorem.',
+        ],
+        [
+          'Free Functor',
+          'The left adjoint of a forgetful functor. The free group functor F: Set → Grp sends a set S to the free group on S. In general, free objects are colimits of the diagram of all elements.',
+        ],
+        [
+          'Concrete Category',
+          'A category C equipped with a faithful functor U: C → Set (the "underlying set" functor). Most familiar mathematical categories (Grp, Ring, Top, Vect) are concrete.',
+        ],
+        [
+          'Limit-Preserving Functor',
+          'Right adjoints preserve all limits that exist in the source category. This is a key tool: to show G preserves limits, exhibit a left adjoint. Dually, left adjoints preserve colimits.',
+        ],
+        [
+          'Filtered Colimit',
+          'A colimit over a filtered category (every finite diagram has a cocone). Filtered colimits in Set commute with finite limits — a crucial fact in algebra and topos theory.',
+        ],
+        [
+          'Ind-Completion',
+          'The Ind-completion Ind(C) of C is the free completion of C under filtered colimits: its objects are formal filtered colimits of objects in C. Pro-completion is the dual.',
+        ],
+        [
+          'Locally Presentable Category',
+          'A cocomplete category C where every object is a filtered colimit of a set of "presentable" generators. Includes categories of algebras, presheaf categories, and Grothendieck toposes.',
+        ],
+        [
+          'Accessible Category',
+          'A category C is κ-accessible (for a regular cardinal κ) if it has κ-filtered colimits and a set of κ-compact objects that generate C under κ-filtered colimits. Accessible categories underpin modern homotopy theory.',
+        ],
+        [
+          'Compact (Finitely Presentable) Object',
+          'An object A is compact (κ-compact) if hom(A, −) preserves κ-filtered colimits. Compact objects are "finite" from the categorical perspective; finitely generated modules are the prototypical example.',
+        ],
+        [
+          'Beck–Chevalley Condition',
+          'In a commutative square of categories, the Beck–Chevalley condition requires a certain canonical natural transformation between composed adjoint functors to be an isomorphism. It is essential in logic and algebraic geometry.',
+        ],
+        [
+          'Fibration (Grothendieck Fibration)',
+          'A functor p: E → B is a fibration if for each morphism f: b → b in B and object e with p(e) = b, there is a cartesian lift of f to E. Fibrations encode families of categories parameterized by B.',
+        ],
+        [
+          'Opfibration',
+          'Dual to a fibration: p: E → B is an opfibration if every morphism in B has opcartesian lifts. A bifibration is both a fibration and an opfibration.',
+        ],
+        [
+          'Profunctor (Distributor)',
+          'A profunctor H: C ⇸ D is a functor H: D^{op} × C → Set. Profunctors generalize functors; they are composed via coends and form the morphisms of the bicategory Prof.',
+        ],
+        [
+          'Coend',
+          'The coend ∫^c F(c, c) of a functor F: C^{op} × C → D is a colimit that "diagonalizes" over C, satisfying a universal cowedge condition. Coends compute tensor products of profunctors and many other constructions.',
+        ],
+        [
+          'End',
+          'The end ∫_c F(c, c) of F: C^{op} × C → D is a limit that diagonalizes over C via a universal wedge. Natural transformations between functors are ends: Nat(F, G) = ∫_c [F(c), G(c)].',
+        ],
+        [
+          'String Diagrams',
+          'A graphical calculus for monoidal categories where morphisms are boxes, objects are wires, and composition is vertical stacking while tensor product is horizontal juxtaposition. They make coherence conditions geometrically obvious.',
+        ],
+        [
+          '∞-Category (Quasi-Category)',
+          'An ∞-category (in the sense of Boardman–Vogt, Joyal, Lurie) is a simplicial set satisfying inner horn-filling conditions (Λ^k[n] for 0 < k < n). It generalizes ordinary categories by allowing morphisms between morphisms at all levels.',
+        ],
+        [
+          'Nerve of a Category',
+          'The nerve N(C) of a small category C is a simplicial set: N(C)_n is the set of composable chains of n morphisms in C. The nerve functor N: Cat → sSet is fully faithful.',
+        ],
+        [
+          'Classifying Space',
+          'The classifying space BC of a small category C is the geometric realization |N(C)| of its nerve. For a group G (viewed as a one-object groupoid), BG is the Eilenberg–MacLane space K(G,1).',
+        ],
+        [
+          'Dold–Kan Correspondence',
+          'An equivalence between non-negatively graded chain complexes and simplicial abelian groups. It bridges homological algebra and simplicial homotopy theory, and is a prototypical example of an equivalence of categories.',
+        ],
+        [
+          'Operad',
+          'An operad O is a sequence of objects O(n) (n-ary operations) with composition and unit satisfying associativity and equivariance. Algebras over an operad are objects with those multi-ary operations. Examples: associative, commutative, Lie operads.',
         ],
       ];
       var randomIndex = Math.floor(Math.random() * productivityTips.length);
